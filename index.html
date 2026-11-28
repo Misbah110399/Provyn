@@ -153,6 +153,7 @@ img,video{max-width:100%;height:auto}
     <div class="navlinks" style="display: flex; gap: 2px; align-items: center">
       <a class="navlink" href="#overview">Overview</a>
       <a class="navlink" href="#verify">Verify</a>
+      <a class="navlink" href="#parallel">Parallel run</a>
       <a class="navlink" href="#decode">See it read code</a>
       <a class="navlink" href="#evidence">Evidence</a>
       <a class="navlink" href="#security">Security</a>
@@ -169,14 +170,14 @@ img,video{max-width:100%;height:auto}
     </div>
     <div class="glass" style="border-radius: 30px; padding: 32px 40px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
       <div style="flex: 1 1 500px">
-        <p class="eyebrow">The proof layer for legacy modernization</p>
-        <h1 class="h1" style="margin: 0; font-size: 52px; line-height: 1.03; font-weight: 800; letter-spacing: -0.04em; color: var(--head)">Modernize COBOL with <span class="hl">proof</span>, not promises.</h1>
+        <p class="eyebrow">Verification software for COBOL modernization</p>
+        <h1 class="h1" style="margin: 0; font-size: 52px; line-height: 1.03; font-weight: 800; letter-spacing: -0.04em; color: var(--head)">Prove your new system matches the <span class="hl">mainframe</span>.</h1>
       </div>
       <div style="flex: 1 1 340px; max-width: 470px">
-        <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.6; color: var(--muted)">Any vendor or AI tool can convert COBOL. CodeProva proves the result: which customers would get a different outcome, by how much, and the line of legacy code that explains why. It runs inside your environment.</p>
+        <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.6; color: var(--muted)">Any vendor or AI tool can convert COBOL. CodeProva proves the result, record by record: which customers would get a different outcome, by how much, and the line of legacy code that explains why. It automates your parallel run and produces signed evidence for audit. It runs inside your environment, and your data never leaves.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 12px">
-          <a href="#contact" class="cta" style="padding: 15px 24px; border-radius: 16px">Book a demo</a>
-          <a href="#overview" class="ghost" style="padding: 15px 24px; border-radius: 16px">▶ Watch the overview</a>
+          <a href="#contact" class="cta" style="padding: 15px 24px; border-radius: 16px">Start a pilot</a>
+          <a href="#parallel" class="ghost" style="padding: 15px 24px; border-radius: 16px">See a parallel run</a>
         </div>
       </div>
     </div>
@@ -237,6 +238,19 @@ img,video{max-width:100%;height:auto}
       </div>
       <p style="margin: 20px 0 0; font-size: 13px; color: var(--muted2)">Demo on AWS CardDemo’s interest program with synthetic data and a simulated conversion. <a href="CodeProva-Verification-Demo.pdf">Download the verification report</a>.</p>
     </div>
+  </section>
+
+  <!-- ============ PARALLEL RUN ============ -->
+  <section id="parallel" class="sec" aria-labelledby="pr-h">
+    <p class="eyebrow">Parallel run</p>
+    <h2 id="pr-h" class="h2">Your parallel run, reconciled every day. Not in spreadsheets.</h2>
+    <p class="lead">While old and new run side by side, CodeProva compares every business day, tracks each cause until it is fixed or signed off, and tells you when you are ready to cut over.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 18px">
+      <div class="glass card"><p class="mono" style="margin: 0; font-size: 13px; color: var(--soft)">EVERY DAY</p><h3>Every record compared</h3><p>Each business day is checked against the legacy output, not a sample, and every difference is grouped into a cause.</p></div>
+      <div class="glass card"><p class="mono" style="margin: 0; font-size: 13px; color: var(--soft)">EVERY CAUSE</p><h3>Tracked to the end</h3><p>Open, fixed, accepted by the business, or back again after a release. Accepted differences carry forward unless they grow.</p></div>
+      <div class="glass card"><p class="mono" style="margin: 0; font-size: 13px; color: var(--soft)">CUT-OVER</p><h3>Ready, with evidence</h3><p>Consecutive clean days against your exit criteria, plus the business rules more days would never test.</p></div>
+    </div>
+    <p style="margin: 20px 0 0; font-size: 13px; color: var(--muted2)">Demo: twelve business days of a CardDemo parallel run with synthetic data. <a href="sample-parallel-run.html">Open the sample parallel-run report</a>.</p>
   </section>
 
   <!-- ============ PROBLEM ============ -->
@@ -362,12 +376,12 @@ img,video{max-width:100%;height:auto}
   <!-- ============ HOW WE WORK ============ -->
   <section class="sec" aria-labelledby="h-h">
     <p class="eyebrow">How we work</p>
-    <h2 id="h-h" class="h2">Start small and fixed-price. Each step earns the next.</h2>
+    <h2 id="h-h" class="h2">Start with a two-week pilot. Each step earns the next.</h2>
     <p class="lead">No big-bang rewrite. Use any vendor or AI tool for the conversion; CodeProva specifies the work before and proves it after.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 18px">
-      <div class="glass card" style="border-top: 2px solid var(--c)"><p class="mono" style="margin: 0; font-size: 13px; color: var(--c)">01 · ASSESS</p><h3>A plan you can sign</h3><p>Dependency map, plain-English profiles, rules catalog, risk register and a phased roadmap.</p></div>
+      <div class="glass card" style="border-top: 2px solid var(--c)"><p class="mono" style="margin: 0; font-size: 13px; color: var(--c)">01 · PILOT</p><h3>Two weeks, fixed price</h3><p>CodeProva installed in your environment and run on one real slice of your system. You keep the findings report.</p></div>
       <div class="glass card"><p class="mono" style="margin: 0; font-size: 13px; color: var(--soft)">02 · VERIFY</p><h3>Every conversion, proven</h3><p>Old and new outputs compared. Every difference is grouped, explained in customer terms and signed off.</p></div>
-      <div class="glass card"><p class="mono" style="margin: 0; font-size: 13px; color: var(--soft)">03 · WAVE BY WAVE</p><h3>Impact before each change</h3><p>See what each wave touches before it starts, and prove it after it lands.</p></div>
+      <div class="glass card"><p class="mono" style="margin: 0; font-size: 13px; color: var(--soft)">03 · PARALLEL RUN</p><h3>Ready to cut over</h3><p>Every business day reconciled, every cause tracked, and the evidence pack your auditors and regulator ask for.</p></div>
       <div class="glass card"><p class="mono" style="margin: 0; font-size: 13px; color: var(--soft)">04 · ASSURE</p><h3>Continuous assurance</h3><p>Every later change to a business rule detected, tied to its approval and documented for audit.</p></div>
     </div>
   </section>
@@ -436,7 +450,7 @@ img,video{max-width:100%;height:auto}
     <details><summary>What if the AI gets something wrong?</summary><p>Every statement cites the file and line it came from, so a reviewer can check it in seconds. Nothing is final until a named expert signs it off, and converted code is proven by comparing old and new outputs on the same data.</p></details>
     <details><summary>Do you need access to our mainframe?</summary><p>No. For the assessment we need an export of the source: programs, copybooks, JCL, CICS definitions and DB2 DDL. Nothing is executed.</p></details>
     <details><summary>What do we get at the end of the assessment?</summary><p>A modernization plan as a PDF and an interactive page: a decision for every program, a phased roadmap, the dependency map, the business rules catalog, a risk register and the evidence ledger behind it all.</p></details>
-    <details><summary>How is it priced?</summary><p>The assessment is a fixed price agreed upfront, based on the size of the estate. Pilots and programs are scoped from the plan, so you always know what the next step costs before you commit.</p></details>
+    <details><summary>How is it priced?</summary><p>Start with a two-week pilot at a fixed price agreed upfront. After that, CodeProva is licensed by subscription for your modernization program, and for continuous assurance after go-live. You always know what the next step costs before you commit.</p></details>
   </section>
 
   <!-- ============ CONTACT ============ -->
@@ -468,8 +482,8 @@ img,video{max-width:100%;height:auto}
 </div>
 
 <footer style="border-top: 1px solid var(--line); padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; max-width: 1180px; margin: 0 auto; font-size: 14px; color: var(--muted2)">
-  <span><strong style="color: var(--head)">CodeProva</strong> · The proof layer for legacy modernization · <a href="mailto:admin@codeprova.com" style="color: var(--muted)">admin@codeprova.com</a></span>
-  <span class="mono" style="font-size: 12px">Map · Verify · Assure</span>
+  <span><strong style="color: var(--head)">© 2026 CodeProva LLC</strong> · Michigan, USA · <a href="mailto:admin@codeprova.com" style="color: var(--muted)">admin@codeprova.com</a></span>
+  <span class="mono" style="font-size: 12px">Verify · Parallel run · Assure</span>
 </footer>
 </div>
 <script>
