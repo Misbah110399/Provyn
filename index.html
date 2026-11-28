@@ -8,11 +8,11 @@
 <meta property="og:title" content="CodeProva: the proof layer for legacy modernization">
 <meta property="og:description" content="Any vendor or AI tool can convert COBOL. CodeProva proves the result is safe for every customer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#000}
 .site{--bg:#000000;--c:#FFFFFF;--soft:#FFFFFF;--ink:#000000;--head:#FFFFFF;--text:#EDEDED;--muted:#A6A6A6;--muted2:#8A8A8A;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.15);--glow:rgba(255,255,255,.07);--tag:rgba(0,0,0,.88);--bad:#FF6B6B;
-  font-family:Inter,'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);min-height:100%;overflow:hidden;transition:background .4s}
+  font-family:Manrope,'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);min-height:100%;overflow:hidden;transition:background .4s}
 .site a{color:var(--soft)}
 .glass{background:var(--panel);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
 .cta{display:inline-block;color:var(--ink)!important;background:var(--c);text-decoration:none;font-weight:700;border:0;cursor:pointer;transition:filter .2s,transform .2s}
@@ -21,14 +21,14 @@ body{margin:0;background:#000}
 .ghost:hover{border-color:var(--c)}
 .hl{color:var(--c)}
 .eyebrow{margin:0 0 14px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--soft);letter-spacing:.02em}
-.h2{margin:0 0 14px;font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-.035em;color:var(--head)}
+.h2{margin:0 0 14px;font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.03em;color:var(--head)}
 .lead{margin:0 0 48px;font-size:18px;line-height:1.6;color:var(--muted);max-width:660px}
 .sec{padding:120px 0 20px}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
 .chip{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--panel)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
 .card{border-radius:24px;padding:28px}
-.card h3{margin:16px 0 8px;font-size:19px;font-weight:700;color:var(--head)}
+.card h3{margin:16px 0 8px;font-size:19px;font-weight:600;color:var(--head)}
 .card p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
 /* decode lens */
 .decode{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden}
@@ -149,7 +149,7 @@ img,video{max-width:100%;height:auto}
   <canvas id="wm-fx" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
 
   <nav class="glass" aria-label="Main" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: min(1180px, calc(100% - 32px)); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 10px 9px 22px; border-radius: 22px; z-index: 3">
-    <a href="#top" style="color: var(--head); text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">CodeProva</a>
+    <a href="#top" style="color: var(--head); text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -0.02em">CodeProva</a>
     <div class="navlinks" style="display: flex; gap: 2px; align-items: center">
       <a class="navlink" href="#overview">Overview</a>
       <a class="navlink" href="#verify">Verify</a>
@@ -171,7 +171,7 @@ img,video{max-width:100%;height:auto}
     <div class="glass" style="border-radius: 30px; padding: 32px 40px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
       <div style="flex: 1 1 500px">
         <p class="eyebrow">Verification software for COBOL modernization</p>
-        <h1 class="h1" style="margin: 0; font-size: 52px; line-height: 1.03; font-weight: 800; letter-spacing: -0.04em; color: var(--head)">Prove your new system matches the <span class="hl">mainframe</span>.</h1>
+        <h1 class="h1" style="margin: 0; font-size: 54px; line-height: 1.06; font-weight: 600; letter-spacing: -0.035em; color: var(--head)">Prove your new system matches the <span class="hl">mainframe</span>.</h1>
       </div>
       <div style="flex: 1 1 340px; max-width: 470px">
         <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.6; color: var(--muted)">Any vendor or AI tool can convert COBOL. CodeProva proves the result, record by record: which customers would get a different outcome, by how much, and the line of legacy code that explains why. It automates your parallel run and produces signed evidence for audit. It runs inside your environment, and your data never leaves.</p>
@@ -215,10 +215,10 @@ img,video{max-width:100%;height:auto}
     <p class="lead">Compare the legacy and modernized outputs, whoever did the conversion. Thousands of mismatches become a handful of causes, each with the customers affected, the dollars involved and the legacy line that explains it.</p>
     <div class="glass" style="border-radius: 28px; padding: 32px">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 14px; margin-bottom: 26px">
-        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -0.03em; color: var(--head)">5,000</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">accounts checked</p></div>
-        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -0.03em; color: var(--head)">3,085</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">would get a different result</p></div>
-        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -0.03em; color: var(--head)">4</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">causes, all explained</p></div>
-        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -0.03em; color: var(--head)">&lt; 1 s</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">to analyse</p></div>
+        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 38px; font-weight: 700; letter-spacing: -0.03em; color: var(--head)">5,000</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">accounts checked</p></div>
+        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 38px; font-weight: 700; letter-spacing: -0.03em; color: var(--head)">3,085</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">would get a different result</p></div>
+        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 38px; font-weight: 700; letter-spacing: -0.03em; color: var(--head)">4</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">causes, all explained</p></div>
+        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 38px; font-weight: 700; letter-spacing: -0.03em; color: var(--head)">&lt; 1 s</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">to analyse</p></div>
       </div>
       <div style="overflow-x: auto">
         <table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px">
@@ -336,7 +336,7 @@ img,video{max-width:100%;height:auto}
       <div class="glass card"><p class="mono" style="margin: 0; font-size: 13px; color: var(--soft)">Confirm and retire · 1</p><div style="display: grid; gap: 8px; margin-top: 16px"><span class="tile t-ret">LNOLD99</span></div><p style="margin-top: 16px">Nothing calls it. Confirm with run history, then drop it from scope.</p></div>
     </div>
 
-    <h3 style="margin: 72px 0 24px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--head)">A roadmap where each stage proves the last</h3>
+    <h3 style="margin: 72px 0 24px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--head)">A roadmap where each stage proves the last</h3>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px">
       <div style="border-top: 2px dashed var(--line); padding-top: 20px"><p class="mono" style="margin: 0; font-size: 13px; color: var(--muted2)">STAGE 0</p><h4 style="margin: 8px 0; font-size: 19px; color: var(--head)">Close the gaps</h4><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Answer the open questions so LNDLQ01 and LNOLD99 can be scoped or removed.</p></div>
       <div style="border-top: 2px solid var(--c); padding-top: 20px"><p class="mono" style="margin: 0; font-size: 13px; color: var(--c)">STAGE 1 · PILOT</p><h4 style="margin: 8px 0; font-size: 19px; color: var(--head)">LNPAY01 + LNCALC1</h4><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Proven by running old and new on the same input and comparing LOANMAST and PAYREJ record by record.</p></div>
@@ -427,8 +427,8 @@ img,video{max-width:100%;height:auto}
         <a href="CodeProva-CardDemo-Sample-Plan.pdf" class="cta" style="padding: 16px 26px; border-radius: 16px">Download the sample plan</a>
       </div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
-        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: var(--head)">44</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">COBOL programs</p></div>
-        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: var(--head)">~22.9k</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">lines of code</p></div>
+        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -0.04em; color: var(--head)">44</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">COBOL programs</p></div>
+        <div style="border-top: 1px solid var(--line); padding-top: 14px"><p style="margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -0.04em; color: var(--head)">~22.9k</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">lines of code</p></div>
         <div style="border-top: 1px solid var(--line); padding-top: 14px; grid-column: span 2"><p style="margin: 0 0 10px; font-size: 14px; color: var(--muted)">Technologies mapped</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip">CICS</span><span class="chip">DB2</span><span class="chip">IMS</span><span class="chip">MQ</span><span class="chip">VSAM</span><span class="chip">JCL</span></div></div>
       </div>
     </div>
@@ -519,7 +519,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this.mouse = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
     this.calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    this.cfg = { text: 'CodeProva', font: 'normal 900 PXpx Inter, system-ui, sans-serif', spacing: '-0.03em', reach: 300, handleSize: 118, spread: 0.27, shift: 90 };
+    this.cfg = { text: 'CodeProva', font: 'normal 800 PXpx Manrope, system-ui, sans-serif', spacing: '-0.03em', reach: 300, handleSize: 118, spread: 0.27, shift: 90 };
     this.theme = { c: [1, 1, 1], hex: '#FFFFFF', soft: '#FFFFFF', tag: 'rgba(0,0,0,.88)', head: '#FFFFFF' };
     var W = this.wm = { target: { x: -0.5, y: 0.5 }, eased: { x: -0.5, y: 0.5 }, cells: [], verts: [], hasPointer: false, clock: 0, drift: 0, ratioW: 1, ratioH: 1, key: '', px: 200 };
     for (var i = 0; i < 3; i++) { W.cells.push({ x: -0.5, y: 0.5 }); W.verts.push({ x: -0.5, y: 0.5 }); }
@@ -529,7 +529,7 @@ class Component extends DCLogic {
     var self = this;
     if (document.fonts && document.fonts.load) {
       var again = function () { if (self.wm) self.wm.key = ''; };
-      document.fonts.load('900 64px Inter', 'CodeProva').then(again, again);
+      document.fonts.load('800 64px Manrope', 'CodeProva').then(again, again);
       document.fonts.ready.then(again, function () {});
     }
     this.last = 0;
