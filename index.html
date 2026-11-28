@@ -463,7 +463,7 @@ img,video{max-width:100%;height:auto}
         <p style="margin: 0; font-size: 15px; color: var(--muted)">Prefer email? <a href="mailto:admin@codeprova.com">admin@codeprova.com</a></p>
       </div>
       <form id="contact-form" action="https://formsubmit.co/admin@codeprova.com" method="POST" style="display: grid; gap: 16px" aria-label="Contact CodeProva">
-        <input type="hidden" name="_subject" value="CodeProva demo request"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_cc" value="misbahuddin110399@gmail.com"><input type="hidden" name="_next" value="https://codeprova.com/#contact">
+        <input type="hidden" name="_subject" value="CodeProva demo request"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://codeprova.com/#contact">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px">
           <div style="display: grid; gap: 8px"><label for="c-name" style="font-size: 14px; color: var(--muted)">Name</label><input id="c-name" name="name" class="field" required type="text" autocomplete="name"></div>
           <div style="display: grid; gap: 8px"><label for="c-email" style="font-size: 14px; color: var(--muted)">Work email</label><input id="c-email" name="email" class="field" required type="email" autocomplete="email"></div>
@@ -985,7 +985,7 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
     body: JSON.stringify({
       name: v('c-name'), email: v('c-email'), company: v('c-co'), estate_size: v('c-size'), message: v('c-msg'),
       _subject: 'CodeProva demo request' + (v('c-co') ? ' - ' + v('c-co') : ''), _replyto: v('c-email'),
-      _template: 'table', _captcha: 'false', _cc: 'misbahuddin110399@gmail.com'
+      _template: 'table', _captcha: 'false'
     })
   }).then(function (r) { return r.json(); }).then(function (d) {
     if (String(d.success) !== 'true') { if (window.console) console.log('FormSubmit:', d); throw new Error(d.message || 'failed'); }
