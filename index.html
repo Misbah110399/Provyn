@@ -291,7 +291,7 @@ footer a:hover{color:var(--text)}
     <h2 class="heading-2 measure" style="margin:0 auto 16px">See it on your own code first.</h2>
     <p class="body-3 muted measure" style="margin:0 auto 32px">We run CodeProva on two or three of your programs at no cost. If it is useful, the pilot fee is credited toward a later contract.</p>
     <form id="contact-form" class="form" action="https://formsubmit.co/admin@codeprova.com" method="POST" novalidate aria-label="Request a free first look">
-      <input type="hidden" name="_subject" value="CodeProva free first look request"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://codeprova.com/#start">
+      <input type="hidden" name="_subject" value="CodeProva free first look request"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://codeprova.com/?sent=1#start">
       <div class="two">
         <div class="field"><label for="c-name" class="body-5 muted">Name</label><input id="c-name" name="name" class="input" required type="text" autocomplete="name" aria-describedby="e-name"><p id="e-name" class="caption-4 err"></p></div>
         <div class="field"><label for="c-email" class="body-5 muted">Work email</label><input id="c-email" name="email" class="input" required type="email" autocomplete="email" aria-describedby="e-email"><p id="e-email" class="caption-4 err"></p></div>
@@ -372,6 +372,7 @@ footer a:hover{color:var(--text)}
   }
 
   /* form validation and submit */
+  if (/[?&]sent=1/.test(location.search)) { var s0 = document.getElementById('form-status'); s0.style.color = '#7FD1A0'; s0.textContent = 'Thanks, your request was sent. We will reply within one business day.'; }
   var form = document.getElementById('contact-form');
   var st = document.getElementById('form-status');
   function v(id) { return (document.getElementById(id).value || '').trim(); }
@@ -390,23 +391,33 @@ footer a:hover{color:var(--text)}
     ok = mark('c-msg', v('c-msg') ? '' : 'Please tell us briefly what you are modernizing.') && ok;
     if (!ok) { var first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
     var b = form.querySelector('button[type="submit"]');
-    b.disabled = true; b.textContent = 'Sending'; st.style.color = ''; st.textContent = '';
+    b.disabled = true; b.textContent = 'Sending…'; st.style.color = ''; st.textContent = 'Sending your request.';
+    var done = false;
+    function finish() { done = true; clearTimeout(timer); clearTimeout(slow); b.disabled = false; b.textContent = 'Get my free first look'; }
+    function fallback() {
+      if (done) return; finish();
+      /* plain form post: FormSubmit delivers it and returns to this page */
+      st.style.color = ''; st.textContent = 'Sending through our backup route.';
+      HTMLFormElement.prototype.submit.call(form);
+    }
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); fallback(); }, 30000);
+    var slow = setTimeout(function () { if (!done) st.textContent = 'Still sending, this can take up to 20 seconds. Please keep this page open.'; }, 4000);
     fetch('https://formsubmit.co/ajax/admin@codeprova.com', {
-      method: 'POST',
+      method: 'POST', signal: ctrl ? ctrl.signal : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         name: v('c-name'), email: v('c-email'), company: v('c-co'), estate_size: v('c-size'), message: v('c-msg'),
         _subject: 'CodeProva free first look request' + (v('c-co') ? ': ' + v('c-co') : ''), _replyto: v('c-email'),
         _template: 'table', _captcha: 'false'
       })
-    }).then(function (r) { return r.json(); }).then(function (d) {
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      if (done) return;
+      var d = {}; try { d = JSON.parse(t); } catch (x) {}
       if (String(d.success) !== 'true') throw new Error(d.message || 'failed');
-      form.reset(); st.style.color = '#7FD1A0'; st.textContent = 'Thanks, your request was sent. We will reply within one business day.';
-    }).catch(function () {
-      if (!form.dataset.fallback) { form.dataset.fallback = '1'; HTMLFormElement.prototype.submit.call(form); return; }
-      st.style.color = '#FF8A80';
-      st.innerHTML = 'Sending failed. Please email us at <a href="mailto:admin@codeprova.com">admin@codeprova.com</a>.';
-    }).finally(function () { b.disabled = false; b.textContent = 'Get my free first look'; });
+      finish(); form.reset();
+      st.style.color = '#7FD1A0'; st.textContent = 'Thanks, your request was sent. We will reply within one business day.';
+    }).catch(function () { fallback(); });
   });
 })();
 </script>
