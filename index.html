@@ -28,6 +28,16 @@ body{margin:0;background:#000}
 .chip{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--panel)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
 .card{border-radius:24px;padding:28px}
+.cbar{display:grid;grid-template-columns:minmax(150px,230px) 1fr 90px;gap:16px;align-items:center;font-size:15px;color:var(--text)}
+.cbar .ct{height:22px;border-radius:6px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.cbar .cf{display:block;height:100%;background:rgba(255,255,255,.35);border-radius:5px}
+.cbar .cn{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--head);text-align:right}
+@media (max-width:600px){.cbar{grid-template-columns:1fr 70px}.cbar .ct{grid-column:1/-1;grid-row:2}}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.cmp th,.cmp td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;color:var(--muted)}
+.cmp th{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--muted2)}
+.cmp td:first-child{color:var(--head)}
+.cmp td.y{color:var(--head);font-weight:700}
 .card h3{margin:16px 0 8px;font-size:19px;font-weight:600;color:var(--head)}
 .card p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
 /* decode lens */
@@ -157,6 +167,7 @@ img,video{max-width:100%;height:auto}
       <a class="navlink" href="#decode">See it read code</a>
       <a class="navlink" href="#evidence">Evidence</a>
       <a class="navlink" href="#security">Security</a>
+      <a class="navlink" href="#challenge">Proof</a>
       <a class="navlink" href="#faq">FAQ</a>
     </div>
     <div style="display: flex; gap: 10px; align-items: center">
@@ -177,8 +188,9 @@ img,video{max-width:100%;height:auto}
         <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.6; color: var(--muted)">Any vendor or AI tool can convert COBOL. CodeProva proves the result, record by record: which customers would get a different outcome, by how much, and the line of legacy code that explains why. It automates your parallel run and produces signed evidence for audit. It runs inside your environment, and your data never leaves.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 12px">
           <a href="#contact" class="cta" style="padding: 15px 24px; border-radius: 16px">Start a pilot</a>
-          <a href="#parallel" class="ghost" style="padding: 15px 24px; border-radius: 16px">See a parallel run</a>
+          <a href="#challenge" class="ghost" style="padding: 15px 24px; border-radius: 16px">See the defect challenge</a>
         </div>
+        <p class="mono" style="margin: 16px 0 0; font-size: 12px; color: var(--muted2)">14 planted migration defects · CodeProva caught 14 · control totals caught 9</p>
       </div>
     </div>
   </div>
@@ -236,7 +248,7 @@ img,video{max-width:100%;height:auto}
         <p class="mono" style="margin: 0 0 10px; font-size: 14px; color: var(--head)">MOVE 'DEFAULT' TO FD-DIS-ACCT-GROUP-ID</p>
         <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">When an account’s group has no rate, the legacy program falls back to the default rate. The new system charges no interest at all. Every affected account, its dollar difference and a reviewer decision are recorded as evidence.</p>
       </div>
-      <p style="margin: 20px 0 0; font-size: 13px; color: var(--muted2)">Demo on AWS CardDemo’s interest program with synthetic data and a simulated conversion. <a href="CodeProva-Verification-Demo.pdf">Download the verification report</a>.</p>
+      <p style="margin: 20px 0 0; font-size: 13px; color: var(--muted2)">Demo on AWS CardDemo’s interest program with synthetic data and a simulated conversion. <a href="sample-verification.html">Open the verification report</a> or <a href="CodeProva-Verification-Demo.pdf">download it as PDF</a>.</p>
     </div>
   </section>
 
@@ -251,6 +263,53 @@ img,video{max-width:100%;height:auto}
       <div class="glass card"><p class="mono" style="margin: 0; font-size: 13px; color: var(--soft)">CUT-OVER</p><h3>Ready, with evidence</h3><p>Consecutive clean days against your exit criteria, plus the business rules more days would never test.</p></div>
     </div>
     <p style="margin: 20px 0 0; font-size: 13px; color: var(--muted2)">Demo: twelve business days of a CardDemo parallel run with synthetic data. <a href="sample-parallel-run.html">Open the sample parallel-run report</a>.</p>
+  </section>
+
+
+  <!-- ============ DEFECT CHALLENGE ============ -->
+  <section id="challenge" class="sec" aria-labelledby="dc-h">
+    <p class="eyebrow">Who checks the checker?</p>
+    <h2 id="dc-h" class="h2">We planted 14 migration defects. Here is what each check caught.</h2>
+    <p class="lead">Rounding where COBOL truncates, a lost minus sign, a rule dropped for one customer segment, values swapped between accounts, records dropped or duplicated. Each one planted on its own, into an otherwise correct output of 5,000 accounts. Then every common check was run against it.</p>
+    <div class="glass" style="border-radius: 28px; padding: 32px">
+      <div style="display: grid; gap: 14px">
+        <div class="cbar"><span class="cl">CodeProva, record by record</span><span class="ct"><span class="cf" style="width: 100%; background: var(--c)"></span></span><span class="cn">14 / 14</span></div>
+        <div class="cbar"><span class="cl">Control totals</span><span class="ct"><span class="cf" style="width: 64.3%"></span></span><span class="cn">9 / 14</span></div>
+        <div class="cbar"><span class="cl">Random 100-record sample</span><span class="ct"><span class="cf" style="width: 40%"></span></span><span class="cn">≈ 5.6 / 14</span></div>
+        <div class="cbar"><span class="cl">Record counts</span><span class="ct"><span class="cf" style="width: 14.3%"></span></span><span class="cn">2 / 14</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 18px; margin-top: 28px">
+        <div style="border-top: 1px solid var(--line); padding-top: 14px"><h3 style="margin: 0 0 6px; font-size: 18px; color: var(--head)">Totals can balance while accounts are wrong</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">One account $123 too high, another $123 too low: every total still matches. Offsetting errors and swapped values are invisible to control totals.</p></div>
+        <div style="border-top: 1px solid var(--line); padding-top: 14px"><h3 style="margin: 0 0 6px; font-size: 18px; color: var(--head)">Samples miss the rare case</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">A single wrong account has a 2% chance of turning up in a 100-record sample. CodeProva checks every record.</p></div>
+        <div style="border-top: 1px solid var(--line); padding-top: 14px"><h3 style="margin: 0 0 6px; font-size: 18px; color: var(--head)">Run it on your own checks</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">With your tolerances and your vendor’s own test suite plugged in, the challenge shows exactly what your current checks would let through, before go-live.</p></div>
+      </div>
+      <p style="margin: 22px 0 0; font-size: 13px; color: var(--muted2)">Demo on AWS CardDemo’s interest program with synthetic data. <a href="sample-defect-challenge.html">Open the defect challenge report</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ WHY INDEPENDENT ============ -->
+  <section id="independent" class="sec" aria-labelledby="in-h">
+    <p class="eyebrow">Why independent</p>
+    <h2 id="in-h" class="h2">The tool that converts your code shouldn’t be the one that proves it.</h2>
+    <p class="lead">AI tools and integrators now write the new code, and often the tests that check it. Your auditors and regulator will ask who checked independently. CodeProva only verifies, so it never grades its own homework.</p>
+    <div style="overflow-x: auto">
+      <table class="cmp">
+        <thead><tr><th></th><th>Control totals &amp; spot checks</th><th>The converter’s own testing</th><th style="color: var(--head)">CodeProva</th></tr></thead>
+        <tbody>
+          <tr><td>Checks every record</td><td>No</td><td>Varies</td><td class="y">Yes</td></tr>
+          <tr><td>Independent of whoever converted the code</td><td>Yes</td><td>No</td><td class="y">Yes</td></tr>
+          <tr><td>Explains why: cause traced to the COBOL line</td><td>No</td><td>Rarely</td><td class="y">Yes</td></tr>
+          <tr><td>Shows business rules your data never tested</td><td>No</td><td>Rarely</td><td class="y">Yes</td></tr>
+          <tr><td>Same input, same answer, every time (no AI in the verdict)</td><td>Yes</td><td>Varies</td><td class="y">Yes</td></tr>
+          <tr><td>Named sign-off with tamper-evident evidence</td><td>No</td><td>Varies</td><td class="y">Yes</td></tr>
+          <tr><td>Runs inside your environment</td><td>Yes</td><td>Varies</td><td class="y">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; align-items: center">
+      <span class="mono" style="font-size: 12px; color: var(--muted2)">WORKS ALONGSIDE</span>
+      <span class="chip">AWS Transform</span><span class="chip">IBM watsonx Code Assistant for Z</span><span class="chip">Your systems integrator</span><span class="chip">In-house rewrites</span><span class="chip">Rehosting</span><span class="chip">Package replacements</span>
+    </div>
   </section>
 
   <!-- ============ PROBLEM ============ -->
@@ -378,6 +437,10 @@ img,video{max-width:100%;height:auto}
     <p class="eyebrow">How we work</p>
     <h2 id="h-h" class="h2">Start with a two-week pilot. Each step earns the next.</h2>
     <p class="lead">No big-bang rewrite. Use any vendor or AI tool for the conversion; CodeProva specifies the work before and proves it after.</p>
+    <div class="glass" style="border-radius: 22px; padding: 22px 26px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between">
+      <div style="flex: 1 1 420px"><p class="mono" style="margin: 0 0 6px; font-size: 12px; color: var(--muted2)">00 · FREE FIRST LOOK</p><p style="margin: 0; font-size: 17px; line-height: 1.55; color: var(--head)">Not sure yet? We’ll run CodeProva on two or three of your programs, at no cost, so you see it on your own code before you commit.</p></div>
+      <a href="#contact" class="cta" style="padding: 14px 22px; border-radius: 14px; white-space: nowrap">Request a free first look</a>
+    </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 18px">
       <div class="glass card" style="border-top: 2px solid var(--c)"><p class="mono" style="margin: 0; font-size: 13px; color: var(--c)">01 · PILOT</p><h3>Two weeks, fixed price</h3><p>CodeProva installed in your environment and run on one real slice of your system. You keep the findings report.</p></div>
       <div class="glass card"><p class="mono" style="margin: 0; font-size: 13px; color: var(--soft)">02 · VERIFY</p><h3>Every conversion, proven</h3><p>Old and new outputs compared. Every difference is grouped, explained in customer terms and signed off.</p></div>
@@ -446,6 +509,8 @@ img,video{max-width:100%;height:auto}
     <p class="eyebrow">Questions</p>
     <h2 id="f-h" class="h2" style="margin-bottom: 36px">What risk and IT teams ask first</h2>
     <details><summary>Do you convert the code?</summary><p>No, by design. Use whichever vendor, partner or AI tool you prefer for the conversion. CodeProva maps what the legacy system does before you start, and afterwards proves the new system gives every customer the same result, explaining any difference down to the line of legacy code.</p></details>
+    <details><summary>How is this different from our converter’s own testing?</summary><p>Converters and AI tools test their own output, often with tests they generated themselves. CodeProva is independent: it doesn’t convert code, it compares what the old and new systems actually produce, every record, traces each difference to the COBOL line behind it, and records who signed it off. It works alongside whichever converter you use.</p></details>
+    <details><summary>We already compare files with File-AID or similar tools. Why add CodeProva?</summary><p>Keep them. A file compare tells you records differ. CodeProva tells you why: thousands of differences grouped into a few causes, each traced to the line of COBOL, with the customers and dollars affected, the business rules your test data never exercised, and named sign-off with evidence.</p></details>
     <details><summary>Does our code leave our environment?</summary><p>No. CodeProva runs in your Kubernetes cluster, and the only AI it calls is the model deployment in your own tenant, or none at all. We can work inside your environment under your access controls.</p></details>
     <details><summary>What if the AI gets something wrong?</summary><p>Every statement cites the file and line it came from, so a reviewer can check it in seconds. Nothing is final until a named expert signs it off, and converted code is proven by comparing old and new outputs on the same data.</p></details>
     <details><summary>Do you need access to our mainframe?</summary><p>No. For the assessment we need an export of the source: programs, copybooks, JCL, CICS definitions and DB2 DDL. Nothing is executed.</p></details>
