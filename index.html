@@ -123,7 +123,43 @@ footer a:hover{color:var(--text)}
 .reveal.in{opacity:1;transform:none}
 @media (max-width:600px){.heading-1{font-size:48px;line-height:48px}.heading-2{font-size:36px;line-height:40px}.sec{padding-top:64px;padding-bottom:64px}.chart,.form{padding:24px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal,.reveal.in{transform:none;transition:opacity 300ms linear}.panel a,.fill,.tag .w,.btn,.menu-btn span{transition:none}.fill{transform:scaleX(var(--v))}}
+
+/* 3D story: a live mainframe behind the first screens */
+#story{position:relative}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;transition:opacity .4s}
+#labels{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .4s}
+.st-off #gl,.st-off #labels,.st-off .st-ctrls{opacity:0;visibility:hidden}
+.st-beat{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:120px 0}
+.st-hero{min-height:100vh}
+.st-hero .wrap>.measure{max-width:520px}
+.st-card{max-width:440px;padding:28px;border-radius:16px;background:rgba(10,10,10,.62);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.st-step{margin-bottom:14px}
+.st-card h2{margin-bottom:12px}
+.lab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:opacity .3s;will-change:transform}
+.lab i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15);flex:none;margin-left:-3.5px}
+.lab b{font:500 13px/1.2 'Geist Mono',monospace;padding:4px 8px;border-radius:6px;background:rgba(18,18,18,.78);border:1px solid #313131}
+.lab s{text-decoration:none;font:400 12px/1.2 'Geist Mono',monospace;color:#9B9B9B}
+.lab.l{flex-direction:row-reverse}.lab.l i{margin:0 -3.5px 0 0}
+.lab.red i{background:#ff6b5e}.lab.green i{background:#7fd1a0}
+.st-ctrls{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;gap:8px;transition:opacity .4s}
+.ctl{font:600 15px/1 Manrope,sans-serif;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #313131;background:rgba(24,24,24,.8);color:#fff;cursor:pointer;backdrop-filter:blur(12px);transition:transform 300ms var(--ease),background-color 300ms var(--ease);user-select:none;-webkit-user-select:none;touch-action:none}
+.ctl:hover{transform:translateY(-2px)}.ctl:active,.ctl.on{transform:scale(.98);background:#272727}
+.ctl[aria-pressed=true]{background:#cfe3ff;color:#000;border-color:#cfe3ff}
+.ring{width:22px;height:22px;transform:rotate(-90deg);flex:none}.ring circle{fill:none;stroke-width:3}.ring .bg{stroke:#3a3a3a}.ring .fg{stroke:#fff;stroke-dasharray:113;stroke-dashoffset:113}
+.no-gl #gl,.no-gl .st-ctrls{display:none}
+main>section,main>.band{position:relative;z-index:3}
+main>section:not(.band){background:var(--bg)}
+@media (max-width:860px){
+  .st-beat{align-items:flex-end;padding:96px 0 88px;min-height:110vh}
+  .st-hero{align-items:flex-start;padding-top:112px;min-height:100vh}
+  .st-hero .wrap>.measure p{text-shadow:0 1px 14px #000,0 0 2px #000}
+  .st-card{padding:20px;background:rgba(8,8,8,.82)}
+  .st-ctrls{left:16px;justify-content:flex-end}
+  .lab b{font-size:12px}.lab s{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ctl,.lab,#gl{transition:none}}
 </style>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.min.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Do you convert code?","acceptedAnswer":{"@type":"Answer","text":"No, by design. Use any vendor, partner or AI tool. CodeProva proves the result."}},
@@ -159,7 +195,11 @@ footer a:hover{color:var(--text)}
 </div>
 
 <main id="main">
-  <section id="top" class="wrap hero">
+  <div id="story">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <section id="top" class="st-beat st-hero">
+   <div class="wrap" style="width:100%">
     <div class="measure">
       <p class="caption-4 mono muted" style="margin-bottom:16px">INDEPENDENT VERIFICATION FOR COBOL MODERNIZATION</p>
       <h1 class="heading-1 grad" style="margin-bottom:24px">Prove your new system<br>matches the mainframe.</h1>
@@ -167,6 +207,28 @@ footer a:hover{color:var(--text)}
       <a href="#start" class="btn button-md">Get a free first look</a>
       <p class="body-6 muted" style="margin-top:24px">In our defect challenge, CodeProva caught 14 of 14 planted errors. Control totals caught 9.</p>
     </div>
+   </div>
+  </section>
+  <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">1 · STILL RUNNING</p><h2 class="heading-4">It still runs the business every night.</h2><p class="body-3 muted">Interest, statements, payments. The new system has to produce exactly what this one does.</p></div></div></section>
+  <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">2 · EVERY LAYER</p><h2 class="heading-4">CodeProva reads every layer.</h2><p class="body-3 muted">The record layouts, the programs and the output files. It needs no access to the mainframe itself, only the files it produces.</p></div></div></section>
+  <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">3 · ONE LINE</p><h2 class="heading-4">Each difference, traced to one line of COBOL.</h2><p class="body-3 muted">448 small business accounts were charged no interest in the new system. The cause: <strong style="color:#fff;font-weight:600">line 437 of CBACT04C</strong>, where the mainframe falls back to a default rate.</p></div></div></section>
+  <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">4 · REBUILT</p><h2 class="heading-4">Put it back together with proof.</h2><p class="body-3 muted">Fix or accept each cause, and a named owner signs off. Press Blueprint to see the cabinet as its outline. It is drawn live, not a video.</p></div></div></section>
+  <div class="st-ctrls" aria-label="3D controls"><button class="ctl" id="hold" type="button"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18"/><circle class="fg" cx="20" cy="20" r="18"/></svg>Hold to pull apart</button><button class="ctl" id="blueprint" type="button" aria-pressed="false">Blueprint</button></div>
+  </div>
+
+  <section class="band">
+    <div class="wrap sec split reveal">
+      <div><p class="caption-4 mono muted" style="margin-bottom:12px">THE PROBLEM</p><h2 class="heading-4">Conversion got fast. Proof did not.</h2></div>
+      <div class="grid">
+        <p class="body-3 muted">AI tools and integrators now convert COBOL in weeks, and often write the tests that check their own work. Teams still sign off with record counts, control totals and spreadsheets.</p>
+        <p class="body-3">CodeProva is the independent check: it compares what both systems actually produce, every record, and shows you exactly what changed and why.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec reveal" aria-labelledby="report-h">
+    <p class="caption-4 mono muted" style="margin-bottom:12px">WHAT YOU GET BACK</p>
+    <h2 id="report-h" class="heading-4 measure" style="margin-bottom:32px">One report: every difference, its cause and the COBOL line behind it.</h2>
     <figure class="shot" style="margin:0" aria-label="A CodeProva report: four causes, one account compared with the mainframe, traced to COBOL line 437">
       <div class="shot-in">
         <div style="display:flex;justify-content:space-between;gap:16px"><p class="caption-4 mono muted">4 CAUSES · 3,085 ACCOUNTS</p><p class="caption-4 mono muted">CBACT04C</p></div>
@@ -191,16 +253,7 @@ footer a:hover{color:var(--text)}
         </div>
       </div>
     </figure>
-  </section>
-
-  <section class="band">
-    <div class="wrap sec split reveal">
-      <div><p class="caption-4 mono muted" style="margin-bottom:12px">THE PROBLEM</p><h2 class="heading-4">Conversion got fast. Proof did not.</h2></div>
-      <div class="grid">
-        <p class="body-3 muted">AI tools and integrators now convert COBOL in weeks, and often write the tests that check their own work. Teams still sign off with record counts, control totals and spreadsheets.</p>
-        <p class="body-3">CodeProva is the independent check: it compares what both systems actually produce, every record, and shows you exactly what changed and why.</p>
-      </div>
-    </div>
+    <p class="body-6 muted" style="margin-top:12px">From the AWS CardDemo sample, synthetic data.</p>
   </section>
 
   <section class="wrap sec reveal" aria-labelledby="benefits-h">
@@ -421,5 +474,6 @@ footer a:hover{color:var(--text)}
   });
 })();
 </script>
+<script type="module" src="js/mainframe3d.js"></script>
 </body>
 </html>
