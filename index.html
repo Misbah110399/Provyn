@@ -78,7 +78,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible,button:focus-visible,in
 .code p{white-space:pre;text-wrap:nowrap}
 /* cards */
 .grid{display:grid;gap:16px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}.svc{display:flex;flex-direction:column;gap:12px;padding:28px}.svc .get{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px}.svc .get li{padding-left:18px;position:relative}.svc .get li:before{content:"";position:absolute;left:0;top:.6em;width:8px;height:1px;background:#fff}.svc .more{margin-top:auto;padding-top:8px}.svc.partner{border-style:dashed}
 .card{background:var(--s1);border:1px solid var(--s3);border-radius:16px;padding:24px}
 .card svg{display:block;margin-bottom:16px}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:48px}
@@ -180,6 +180,7 @@ main>section:not(.band){background:var(--bg)}
     <a href="#top" class="brand heading-6">CodeProva</a>
     <div class="nav-links">
       <a href="#how" class="body-6">How it works</a>
+      <a href="#services" class="body-6">Services</a>
       <a href="#proof" class="body-6">Proof</a>
       <a href="#security" class="body-6">Security</a>
       <a href="#faq" class="body-6">FAQ</a>
@@ -190,6 +191,7 @@ main>section:not(.band){background:var(--bg)}
 </header>
 <div class="panel" id="panel" aria-label="Menu">
   <a href="#how" class="heading-4">How it works</a>
+  <a href="#services" class="heading-4">Services</a>
   <a href="#proof" class="heading-4">Proof</a>
   <a href="#security" class="heading-4">Security</a>
   <a href="#faq" class="heading-4">FAQ</a>
@@ -281,6 +283,42 @@ main>section:not(.band){background:var(--bg)}
         <div><p class="caption-4 mono muted" style="margin-bottom:12px">STEP 1</p><h3 class="heading-6" style="margin-bottom:8px">Share two outputs</h3><p class="body-6 muted">The mainframe's output and the new system's, plus the copybook. No mainframe access.</p></div>
         <div><p class="caption-4 mono muted" style="margin-bottom:12px">STEP 2</p><h3 class="heading-6" style="margin-bottom:8px">Every record compared</h3><p class="body-6 muted">CodeProva groups the differences into causes and traces each one to the COBOL behind it.</p></div>
         <div><p class="caption-4 mono muted" style="margin-bottom:12px">STEP 3</p><h3 class="heading-6" style="margin-bottom:8px">Fix or accept, then sign off</h3><p class="body-6 muted">Your team decides each cause, and CodeProva produces the sign off evidence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="wrap sec reveal" aria-labelledby="services-h">
+    <p class="caption-4 mono muted" style="margin-bottom:12px">SERVICES</p>
+    <h2 id="services-h" class="heading-2 measure" style="margin-bottom:16px">How we work with you</h2>
+    <p class="body-3 muted measure" style="margin-bottom:48px">Use one service or all of them, before the rewrite, during the parallel run and at sign off.</p>
+    <div class="grid g2">
+      <div class="card svc">
+        <p class="caption-4 mono muted">BEFORE THE REWRITE</p>
+        <h3 class="heading-6">Migration readiness check</h3>
+        <p class="body-6 muted">We check your new design against the COBOL and find what it would lose: stored totals, rate codes and dates the old system reads back later. Many of these never show up in a short parallel run.</p>
+        <ul class="get body-6"><li>Every at-risk field, with the COBOL lines that use it</li><li>When each difference would surface, such as at month end</li><li>A test that would expose each one</li></ul>
+        <a href="#start" class="more body-6">Ask about a readiness check</a>
+      </div>
+      <div class="card svc">
+        <p class="caption-4 mono muted">DURING THE PARALLEL RUN</p>
+        <h3 class="heading-6">Parallel run verification</h3>
+        <p class="body-6 muted">Every output record from the mainframe and the new system is compared, every business day. Differences are grouped into causes and traced to the COBOL behind them.</p>
+        <ul class="get body-6"><li>Each day reconciled against your exit criteria</li><li>Causes traced to the exact COBOL line</li><li>A rule register of the hidden business rules found</li></ul>
+        <a href="#start" class="more body-6">Ask about verification</a>
+      </div>
+      <div class="card svc">
+        <p class="caption-4 mono muted">AT SIGN OFF</p>
+        <h3 class="heading-6">Audit evidence pack</h3>
+        <p class="body-6 muted">A record of what was compared, what differed, what was decided and who signed it off. It is chained so that nobody can quietly change it afterwards.</p>
+        <ul class="get body-6"><li>Evidence ready for risk, audit and regulators</li><li>A named owner on every decision</li><li>Results anyone can reproduce from the same files</li></ul>
+        <a href="#start" class="more body-6">Ask about the evidence pack</a>
+      </div>
+      <div class="card svc partner">
+        <p class="caption-4 mono muted">FOR INTEGRATORS</p>
+        <h3 class="heading-6">Partner program</h3>
+        <p class="body-6 muted">You run the migration, we provide the independent proof. Your client's risk team gets evidence that does not come from the team that did the conversion.</p>
+        <ul class="get body-6"><li>Refer clients to us, or bundle CodeProva into your delivery</li><li>Faster sign off on your projects</li><li>We never convert code, so we never compete with you</li></ul>
+        <a href="#start" class="more body-6">Talk to us about partnering</a>
       </div>
     </div>
   </section>
