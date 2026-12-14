@@ -324,7 +324,7 @@ function drawCode() {
   g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, 1400, 520);
   g.strokeStyle = '#313131'; g.lineWidth = 4; g.strokeRect(2, 2, 1396, 516);
   g.font = '500 30px "Geist Mono", ui-monospace, monospace'; g.fillStyle = '#9b9b9b';
-  g.fillText('CBACT04C  ·  interest calculation', 48, 70);
+  g.fillText('INTCALC  ·  interest calculation', 48, 70);
   const rows = [['436', '   INVALID KEY'], ['437', "     MOVE 'DEFAULT' TO FD-DIS-ACCT-GROUP-ID"], ['438', '     PERFORM 1200-A-GET-DEFAULT-INT-RATE']];
   rows.forEach(([n, t], i) => {
     const y = 190 + i * 100;
