@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · CodeProva</title>
+<meta name="description" content="Sign in to your company's CodeProva platform.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--s1:#181818;--s2:#1F1F1F;--s3:#272727;--s4:#313131;--text:#fff;--muted:#9B9B9B;--ease:cubic-bezier(0.22,1,0.36,1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Manrope,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(55% 45% at 50% 30%,rgba(127,209,160,.09),transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 35%,#000 30%,transparent 100%);mask-image:radial-gradient(70% 60% at 50% 35%,#000 30%,transparent 100%)}
+a{color:var(--text)}
+p,h1{margin:0}
+.nav{display:flex;justify-content:center;padding:16px 16px 0;position:relative;z-index:2}
+.bar{display:flex;align-items:center;gap:24px;padding:8px 8px 8px 16px;border-radius:12px;border:1px solid var(--s4);background:rgba(24,24,24,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand{font-size:20px;line-height:28px;font-weight:600;text-decoration:none}
+.back{color:var(--muted);text-decoration:none;font-size:14px}.back:hover{color:var(--text)}
+main{flex:1;display:grid;place-items:center;padding:48px 20px;position:relative;z-index:1}
+.card{width:min(440px,100%);padding:32px;border-radius:16px;background:rgba(10,10,10,.62);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 24px 80px rgba(0,0,0,.6);display:grid;gap:16px}
+.cap{font-family:'Geist Mono',monospace;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.06em;color:var(--muted)}
+h1{font-size:30px;line-height:36px;font-weight:600}
+.sub{font-size:14px;line-height:20px;color:var(--muted)}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.addr{display:flex;align-items:center;background:var(--s2);border:1px solid var(--s4);border-radius:8px;transition:border-color 300ms var(--ease)}
+.addr:focus-within{border-color:var(--text)}
+.addr span{padding:0 0 0 12px;color:var(--muted);font-family:'Geist Mono',monospace;font-size:14px}
+.addr input{flex:1;min-width:0;font:inherit;font-family:'Geist Mono',monospace;font-size:14px;color:var(--text);background:transparent;border:0;padding:11px 12px 11px 2px;outline:none}
+.chk{display:flex;align-items:center;gap:8px;font-weight:400;color:var(--muted);font-size:13px}
+.chk input{accent-color:#fff}
+.err{min-height:20px;font-size:13px;line-height:20px;color:#FF8A80;margin:-6px 0 -8px}
+.btn{display:block;width:100%;padding:10px 16px;border-radius:8px;border:0;background:var(--text);color:var(--bg);font:inherit;font-weight:600;font-size:16px;cursor:pointer;transition:transform 300ms var(--ease),background-color 300ms var(--ease)}
+.btn:hover{background:#E5E5E5;transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.saved{display:none;gap:8px}
+.saved.on{display:grid}
+.go{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--s4);border-radius:8px;background:var(--s1);text-decoration:none}
+.go:hover{border-color:#5A5A5A}
+.go b{font-family:'Geist Mono',monospace;font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go small{color:var(--muted);font-size:13px;white-space:nowrap}
+.linkish{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;justify-self:start}
+hr{border:0;border-top:1px solid var(--s3);margin:4px 0}
+.help{font-size:13px;line-height:20px;color:var(--muted)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+footer{position:relative;z-index:1;text-align:center;padding:20px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none;margin-left:16px}
+</style>
+</head>
+<body>
+<header class="nav"><nav class="bar" aria-label="Main"><a href="./" class="brand">CodeProva</a><a href="./" class="back">Back to the website</a></nav></header>
+<main>
+  <form class="card" id="f" novalidate>
+    <p class="cap">CODEPROVA PLATFORM</p>
+    <h1>Sign in</h1>
+    <p class="sub">CodeProva runs on your company's own servers, so each company signs in at its own address. Your admin can tell you yours.</p>
+
+    <div class="saved" id="saved">
+      <a class="go" id="go" href="#"><b id="go-addr"></b><small>Continue →</small></a>
+      <button type="button" class="linkish" id="other">Use a different address</button>
+      <hr>
+    </div>
+
+    <label for="addr">Your company's CodeProva address
+      <span class="addr"><span>https://</span><input id="addr" name="addr" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="codeprova.yourbank.internal" aria-describedby="err"></span>
+    </label>
+    <label class="chk"><input type="checkbox" id="remember" checked> Remember this address on this device</label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Continue</button>
+    <p class="help">Not using CodeProva yet? <a href="./#access">See how to get access</a>.</p>
+  </form>
+</main>
+<footer>© 2026 CodeProva LLC<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
+<script>
+(function () {
+  var KEY = 'codeprova-address';
+  var f = document.getElementById('f'), input = document.getElementById('addr'), err = document.getElementById('err');
+  function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+  // Accept "host", "host:port", "https://host/..." or "http://host" (internal servers often use http).
+  function clean(raw) {
+    var v = (raw || '').trim();
+    if (!v) return { error: 'Enter your company’s CodeProva address.' };
+    var scheme = 'https://';
+    var m = v.match(/^(https?):\/\//i);
+    if (m) { scheme = m[1].toLowerCase() + '://'; v = v.slice(m[0].length); }
+    v = v.split(/[\/?#]/)[0];
+    if (!/^[a-z0-9.-]+(:\d{1,5})?$/i.test(v) || v.indexOf('.') === -1 && !/^localhost(:\d+)?$/i.test(v)) {
+      return { error: 'That does not look like an address. Try something like codeprova.yourbank.internal' };
+    }
+    if (/(^|\.)codeprova\.com$/i.test(v.split(':')[0])) {
+      return { error: 'That is this website. Use the address of your company’s own CodeProva, which your admin can give you.' };
+    }
+    return { url: scheme + v + '/#/login', label: (scheme === 'http://' ? 'http://' : '') + v };
+  }
+  var saved = load(), box = document.getElementById('saved');
+  if (saved) {
+    var c = clean(saved);
+    if (c.url) { document.getElementById('go').href = c.url; document.getElementById('go-addr').textContent = c.label; box.classList.add('on'); input.value = saved; }
+  }
+  document.getElementById('other').addEventListener('click', function () { box.classList.remove('on'); save(''); input.value = ''; input.focus(); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = clean(input.value);
+    if (c.error) { err.textContent = c.error; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+    err.textContent = ''; input.removeAttribute('aria-invalid');
+    save(document.getElementById('remember').checked ? input.value.trim() : '');
+    location.href = c.url;
+  });
+})();
+</script>
+</body>
+</html>

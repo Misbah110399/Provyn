@@ -160,6 +160,22 @@ main>section:not(.band){background:var(--bg)}
   .lab b{font-size:12px}.lab s{display:none}
 }
 @media (prefers-reduced-motion:reduce){.ctl,.lab,#gl{transition:none}}
+/* platform preview additions */
+.nav-cta{display:flex;align-items:center;gap:16px}.signin{color:var(--muted);text-decoration:none;transition:color 300ms var(--ease)}.signin:hover{color:var(--text)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-ghost{display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid var(--s4);color:var(--text);text-decoration:none;background:rgba(24,24,24,.5);transition:transform 300ms var(--ease),border-color 300ms var(--ease)}
+.btn-ghost:hover{border-color:#5A5A5A;transform:translateY(-2px)}
+.pf-shot{background:var(--s1);border:1px solid var(--s4);border-radius:16px;padding:8px;overflow:hidden}
+.pf-shot img{display:block;width:100%;height:auto;border-radius:8px}
+.pf-mods .card{display:flex;flex-direction:column;gap:10px}
+.pf-who{margin-top:64px;align-items:center}
+.roles{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.roles li{padding-left:16px;position:relative;color:var(--muted)}
+.roles li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#7FD1A0}
+.roles strong{color:var(--text);font-weight:600}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.acc{display:flex;flex-direction:column;gap:12px}.acc .more{margin-top:auto}
+@media (max-width:860px){.nav-cta{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.min.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
 <script type="application/ld+json">
@@ -179,23 +195,24 @@ main>section:not(.band){background:var(--bg)}
   <nav class="nav-bar" aria-label="Main">
     <a href="#top" class="brand heading-6">CodeProva</a>
     <div class="nav-links">
+      <a href="#platform" class="body-6">Platform</a>
       <a href="#how" class="body-6">How it works</a>
-      <a href="#services" class="body-6">Services</a>
       <a href="#proof" class="body-6">Proof</a>
       <a href="#security" class="body-6">Security</a>
       <a href="#faq" class="body-6">FAQ</a>
     </div>
-    <a href="#start" class="btn button-sm">Get a free first look</a>
+    <div class="nav-cta"><a href="signin.html" class="body-6 signin">Sign in</a><a href="#start" class="btn button-sm">Request access</a></div>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
   </nav>
 </header>
 <div class="panel" id="panel" aria-label="Menu">
+  <a href="#platform" class="heading-4">Platform</a>
   <a href="#how" class="heading-4">How it works</a>
-  <a href="#services" class="heading-4">Services</a>
   <a href="#proof" class="heading-4">Proof</a>
   <a href="#security" class="heading-4">Security</a>
   <a href="#faq" class="heading-4">FAQ</a>
-  <a href="#start" class="btn button-md" style="align-self:flex-start">Get a free first look</a>
+  <a href="signin.html" class="heading-4">Sign in</a>
+  <a href="#start" class="btn button-md" style="align-self:flex-start">Request access</a>
 </div>
 
 <main id="main">
@@ -208,14 +225,14 @@ main>section:not(.band){background:var(--bg)}
       <p class="caption-4 mono muted" style="margin-bottom:16px">INDEPENDENT VERIFICATION FOR COBOL MODERNIZATION</p>
       <h1 class="heading-1 grad" style="margin-bottom:24px">Prove your new system<br>matches the mainframe.</h1>
       <p class="title-2 muted measure" style="font-weight:400;margin-bottom:32px">Any vendor or AI tool can convert COBOL. CodeProva compares every output record with the mainframe, explains each difference down to the line of COBOL, and gives your auditors signed evidence.</p>
-      <a href="#start" class="btn button-md">Get a free first look</a>
+      <div class="hero-ctas"><a href="#start" class="btn button-md">Request access</a><a href="#platform" class="btn-ghost button-md">See the platform</a></div>
       <p class="body-6 muted" style="margin-top:24px">In our defect challenge, CodeProva caught 14 of 14 planted errors. Control totals caught 9.</p>
     </div>
    </div>
   </section>
   <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">1 · STILL RUNNING</p><h2 class="heading-4">It still runs the business every night.</h2><p class="body-3 muted">Interest, statements, payments. The new system has to produce exactly what this one does.</p></div></div></section>
   <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">2 · EVERY LAYER</p><h2 class="heading-4">CodeProva reads every layer.</h2><p class="body-3 muted">The record layouts, the programs and the output files. It needs no access to the mainframe itself, only the files it produces.</p></div></div></section>
-  <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">3 · ONE LINE</p><h2 class="heading-4">Each difference, traced to one line of COBOL.</h2><p class="body-3 muted">448 small business accounts were charged no interest in the new system. The cause: <strong style="color:#fff;font-weight:600">line 437 of CBACT04C</strong>, where the mainframe falls back to a default rate.</p></div></div></section>
+  <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">3 · ONE LINE</p><h2 class="heading-4">Each difference, traced to one line of COBOL.</h2><p class="body-3 muted">448 small business accounts were charged no interest in the new system. The cause: <strong style="color:#fff;font-weight:600">line 437 of the interest program</strong>, where the mainframe falls back to a default rate.</p></div></div></section>
   <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">4 · REBUILT</p><h2 class="heading-4">Put it back together with proof.</h2><p class="body-3 muted">Fix or accept each cause, and a named owner signs off. Press Blueprint to see the cabinet as its outline. It is drawn live, not a video.</p></div></div></section>
   <div class="st-ctrls" aria-label="3D controls"><button class="ctl" id="hold" type="button"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18"/><circle class="fg" cx="20" cy="20" r="18"/></svg>Hold to pull apart</button><button class="ctl" id="blueprint" type="button" aria-pressed="false">Blueprint</button></div>
   </div>
@@ -230,12 +247,42 @@ main>section:not(.band){background:var(--bg)}
     </div>
   </section>
 
+  <section id="platform" class="wrap sec reveal" aria-labelledby="platform-h">
+    <p class="caption-4 mono muted" style="margin-bottom:12px">THE PLATFORM</p>
+    <h2 id="platform-h" class="heading-2 measure" style="margin-bottom:16px">One platform for every team that signs off a migration.</h2>
+    <p class="body-3 muted measure" style="margin-bottom:40px">Engineers, business owners, risk, approvers, internal audit and your integrator work from the same evidence, each in their own language. The release waits until the evidence checks out.</p>
+    <figure class="pf-shot" style="margin:0 0 16px"><img src="platform-overview.jpg" width="1600" height="1000" loading="lazy" alt="The CodeProva platform overview: records matching or explained, job streams by stage from assessed to cut over, open problems by money affected, runs and activity"></figure>
+    <p class="body-6 muted" style="margin-bottom:64px">The programme overview. Sample bank, synthetic data.</p>
+
+    <div class="grid g3 pf-mods">
+      <div class="card"><p class="caption-4 mono muted">ASSESS</p><h3 class="heading-6">Before the rewrite</h3><p class="body-6 muted">Check the new design against the COBOL. Find the stored totals, rate codes and dates it would lose, and the business rules your test data never touches.</p></div>
+      <div class="card"><p class="caption-4 mono muted">VERIFY</p><h3 class="heading-6">During the parallel run</h3><p class="body-6 muted">Every record from both systems compared every night. Each difference grouped into a cause, traced to the COBOL line and sent to the person who has to act.</p></div>
+      <div class="card"><p class="caption-4 mono muted">ASSURE</p><h3 class="heading-6">At sign off and cut over</h3><p class="body-6 muted">Exit criteria as gates, four-eyes approval, evidence packs your auditors can check, and a release check your scheduler calls before go-live.</p></div>
+    </div>
+
+    <div class="split pf-who">
+      <div>
+        <p class="caption-4 mono muted" style="margin-bottom:12px">EVERY TEAM, ONE SCREEN</p>
+        <h3 class="heading-4" style="margin-bottom:16px">Everyone opens their own queue.</h3>
+        <p class="body-3 muted" style="margin-bottom:24px">Each person signs in to My work and sees only what is waiting on them, with how long it has waited. No status meeting needed to find out whose turn it is.</p>
+        <ul class="roles body-6">
+          <li><strong>Engineers</strong> run the comparison and see what still blocks each gate.</li>
+          <li><strong>Business owners</strong> decide each difference in plain words: fix it, keep it, or intended.</li>
+          <li><strong>Risk and approvers</strong> approve on evidence. Nobody approves their own decision.</li>
+          <li><strong>Integrators</strong> get the failing records and the COBOL line, for their own work only.</li>
+          <li><strong>Internal audit</strong> checks a tamper-evident log and evidence packs, any time.</li>
+        </ul>
+      </div>
+      <figure class="pf-shot" style="margin:0"><img src="platform-mywork.jpg" width="1600" height="1000" loading="lazy" alt="My work for an approver: a rounding decision waiting for approval, past its target, and a job stream ready for sign-off"></figure>
+    </div>
+  </section>
+
   <section class="wrap sec reveal" aria-labelledby="report-h">
     <p class="caption-4 mono muted" style="margin-bottom:12px">WHAT YOU GET BACK</p>
     <h2 id="report-h" class="heading-4 measure" style="margin-bottom:32px">One report: every difference, its cause and the COBOL line behind it.</h2>
     <figure class="shot" style="margin:0" aria-label="A CodeProva report: four causes, one account compared with the mainframe, traced to COBOL line 437">
       <div class="shot-in">
-        <div style="display:flex;justify-content:space-between;gap:16px"><p class="caption-4 mono muted">4 CAUSES · 3,085 ACCOUNTS</p><p class="caption-4 mono muted">CBACT04C</p></div>
+        <div style="display:flex;justify-content:space-between;gap:16px"><p class="caption-4 mono muted">4 CAUSES · 3,085 ACCOUNTS</p><p class="caption-4 mono muted">INTEREST PROGRAM</p></div>
         <div class="shot-grid">
         <div class="grid" style="gap:12px;align-content:start">
         <div class="tile hi"><p class="title-3">Small business accounts charged no interest</p><p class="body-6 mono muted">448 accounts · −$41,304.58</p></div>
@@ -257,7 +304,7 @@ main>section:not(.band){background:var(--bg)}
         </div>
       </div>
     </figure>
-    <p class="body-6 muted" style="margin-top:12px">From the AWS CardDemo sample, synthetic data.</p>
+    <p class="body-6 muted" style="margin-top:12px">From a sample COBOL credit-card system, synthetic data.</p>
   </section>
 
   <section class="wrap sec reveal" aria-labelledby="benefits-h">
@@ -278,50 +325,17 @@ main>section:not(.band){background:var(--bg)}
 
   <section id="how" class="band">
     <div class="wrap sec reveal">
-      <h2 class="heading-2 measure" style="margin-bottom:48px">How it works</h2>
-      <div class="grid g3" style="gap:32px">
-        <div><p class="caption-4 mono muted" style="margin-bottom:12px">STEP 1</p><h3 class="heading-6" style="margin-bottom:8px">Share two outputs</h3><p class="body-6 muted">The mainframe's output and the new system's, plus the copybook. No mainframe access.</p></div>
-        <div><p class="caption-4 mono muted" style="margin-bottom:12px">STEP 2</p><h3 class="heading-6" style="margin-bottom:8px">Every record compared</h3><p class="body-6 muted">CodeProva groups the differences into causes and traces each one to the COBOL behind it.</p></div>
-        <div><p class="caption-4 mono muted" style="margin-bottom:12px">STEP 3</p><h3 class="heading-6" style="margin-bottom:8px">Fix or accept, then sign off</h3><p class="body-6 muted">Your team decides each cause, and CodeProva produces the sign off evidence.</p></div>
+      <p class="caption-4 mono muted" style="margin-bottom:12px">HOW IT WORKS</p>
+      <h2 class="heading-2 measure" style="margin-bottom:48px">From install to release, inside your walls.</h2>
+      <div class="grid g4" style="gap:32px">
+        <div><p class="caption-4 mono muted" style="margin-bottom:12px">STEP 1</p><h3 class="heading-6" style="margin-bottom:8px">Install it on your servers</h3><p class="body-6 muted">One Linux server or your own cluster. No outside calls and no mainframe access. Point it at the COBOL source.</p></div>
+        <div><p class="caption-4 mono muted" style="margin-bottom:12px">STEP 2</p><h3 class="heading-6" style="margin-bottom:8px">Connect the nightly outputs</h3><p class="body-6 muted">Drop the mainframe's output and the new system's into a folder, or let your batch scheduler start each run.</p></div>
+        <div><p class="caption-4 mono muted" style="margin-bottom:12px">STEP 3</p><h3 class="heading-6" style="margin-bottom:8px">Every team works its queue</h3><p class="body-6 muted">Causes go to the right person: decide, approve, fix, retest. Tickets can open in Jira or ServiceNow.</p></div>
+        <div><p class="caption-4 mono muted" style="margin-bottom:12px">STEP 4</p><h3 class="heading-6" style="margin-bottom:8px">Release when the evidence says so</h3><p class="body-6 muted">No unexplained difference, no cut over. Sign off on gates, then hand audit a pack they can verify.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="services" class="wrap sec reveal" aria-labelledby="services-h">
-    <p class="caption-4 mono muted" style="margin-bottom:12px">SERVICES</p>
-    <h2 id="services-h" class="heading-2 measure" style="margin-bottom:16px">How we work with you</h2>
-    <p class="body-3 muted measure" style="margin-bottom:48px">Use one service or all of them, before the rewrite, during the parallel run and at sign off.</p>
-    <div class="grid g2">
-      <div class="card svc">
-        <p class="caption-4 mono muted">BEFORE THE REWRITE</p>
-        <h3 class="heading-6">Migration readiness check</h3>
-        <p class="body-6 muted">We check your new design against the COBOL and find what it would lose: stored totals, rate codes and dates the old system reads back later. Many of these never show up in a short parallel run.</p>
-        <ul class="get body-6"><li>Every at-risk field, with the COBOL lines that use it</li><li>When each difference would surface, such as at month end</li><li>A test that would expose each one</li></ul>
-        <a href="#start" class="more body-6">Ask about a readiness check</a>
-      </div>
-      <div class="card svc">
-        <p class="caption-4 mono muted">DURING THE PARALLEL RUN</p>
-        <h3 class="heading-6">Parallel run verification</h3>
-        <p class="body-6 muted">Every output record from the mainframe and the new system is compared, every business day. Differences are grouped into causes and traced to the COBOL behind them.</p>
-        <ul class="get body-6"><li>Each day reconciled against your exit criteria</li><li>Causes traced to the exact COBOL line</li><li>A rule register of the hidden business rules found</li></ul>
-        <a href="#start" class="more body-6">Ask about verification</a>
-      </div>
-      <div class="card svc">
-        <p class="caption-4 mono muted">AT SIGN OFF</p>
-        <h3 class="heading-6">Audit evidence pack</h3>
-        <p class="body-6 muted">A record of what was compared, what differed, what was decided and who signed it off. It is chained so that nobody can quietly change it afterwards.</p>
-        <ul class="get body-6"><li>Evidence ready for risk, audit and regulators</li><li>A named owner on every decision</li><li>Results anyone can reproduce from the same files</li></ul>
-        <a href="#start" class="more body-6">Ask about the evidence pack</a>
-      </div>
-      <div class="card svc partner">
-        <p class="caption-4 mono muted">FOR INTEGRATORS</p>
-        <h3 class="heading-6">Partner program</h3>
-        <p class="body-6 muted">You run the migration, we provide the independent proof. Your client's risk team gets evidence that does not come from the team that did the conversion.</p>
-        <ul class="get body-6"><li>Refer clients to us, or bundle CodeProva into your delivery</li><li>Faster sign off on your projects</li><li>We never convert code, so we never compete with you</li></ul>
-        <a href="#start" class="more body-6">Talk to us about partnering</a>
-      </div>
-    </div>
-  </section>
 
   <section id="proof" class="wrap sec reveal">
     <p class="caption-4 mono muted" style="margin-bottom:12px">THE DEFECT CHALLENGE</p>
@@ -332,7 +346,7 @@ main>section:not(.band){background:var(--bg)}
       <div class="row"><span class="body-3 muted">Control totals</span><span class="track"><span class="fill" style="--v:0.643"></span></span><span class="body-3 mono muted" style="text-align:right">9 / 14</span></div>
       <div class="row"><span class="body-3 muted">Sample of 100</span><span class="track"><span class="fill" style="--v:0.4"></span></span><span class="body-3 mono muted" style="text-align:right">≈ 5.6 / 14</span></div>
       <div class="row"><span class="body-3 muted">Record counts</span><span class="track"><span class="fill" style="--v:0.143"></span></span><span class="body-3 mono muted" style="text-align:right">2 / 14</span></div>
-      <p class="body-6 muted" style="margin-top:8px">AWS CardDemo interest program, synthetic data. <a href="sample-defect-challenge.html">Open the defect challenge report</a> · <a href="sample-verification.html">Open the verification report</a> · <a href="sample-parallel-run.html">Open the parallel run report</a> · <a href="sample-rule-register.html">Open the rule register</a> (<a href="sample-rule-register-run-2.html">and the next run</a>)</p>
+      <p class="body-6 muted" style="margin-top:8px">Interest program from a sample COBOL credit-card system, synthetic data. <a href="sample-defect-challenge.html">Open the defect challenge report</a> · <a href="sample-verification.html">Open the verification report</a> · <a href="sample-parallel-run.html">Open the parallel run report</a> · <a href="sample-rule-register.html">Open the rule register</a> (<a href="sample-rule-register-run-2.html">and the next run</a>)</p>
     </div>
     <div class="calc-cta">
       <div><h3 class="heading-6" style="margin-bottom:6px">What does your parallel run cost?</h3><p class="body-6 muted">Running the mainframe and the new system side by side is where a migration's money goes. Work out what each month of overlap costs you, with your own figures.</p></div>
@@ -343,7 +357,7 @@ main>section:not(.band){background:var(--bg)}
   <section class="band">
     <div class="wrap sec reveal">
       <h2 class="heading-2 measure" style="margin-bottom:16px">The tool that converts your code should not be the one that proves it.</h2>
-      <p class="body-3 muted measure" style="margin-bottom:48px">CodeProva never converts code, so it never grades its own work. It works alongside AWS Transform, IBM watsonx, your integrator or your own team.</p>
+      <p class="body-3 muted measure" style="margin-bottom:48px">CodeProva never converts code, so it never grades its own work. It works alongside any AI conversion tool, your integrator or your own team.</p>
       <div class="tbl-box">
         <table>
           <thead><tr><th class="caption-4 mono muted"><span class="sr" style="position:absolute;left:-9999px">Capability</span></th><th class="caption-4 mono muted">TOTALS AND SPOT CHECKS</th><th class="caption-4 mono muted">CONVERTER'S OWN TESTS</th><th class="caption-4 mono">CODEPROVA</th></tr></thead>
@@ -368,6 +382,21 @@ main>section:not(.band){background:var(--bg)}
     </div>
   </section>
 
+  <section id="access" class="wrap sec reveal" aria-labelledby="access-h">
+    <p class="caption-4 mono muted" style="margin-bottom:12px">GETTING ACCESS</p>
+    <h2 id="access-h" class="heading-2 measure" style="margin-bottom:16px">Three ways in.</h2>
+    <p class="body-3 muted measure" style="margin-bottom:48px">CodeProva runs on your own servers, so each company gets its own private platform with its own address and its own people. Start small and grow it.</p>
+    <div class="grid g3">
+      <div class="card acc"><p class="caption-4 mono muted">1 · SEE IT</p><h3 class="heading-6">Guided demo</h3><p class="body-6 muted">Thirty minutes on a sample bank. Sign in as the engineer, the business owner, the approver, audit and the integrator, and follow one problem from found to released.</p><a href="#start" class="more body-6" data-want="Guided demo">Book a demo</a></div>
+      <div class="card acc"><p class="caption-4 mono muted">2 · PROVE IT</p><h3 class="heading-6">Pilot on your own code</h3><p class="body-6 muted">We install CodeProva in your environment and run it on one job stream through a real parallel run. Your data never leaves. The pilot fee is credited toward a licence.</p><a href="#start" class="more body-6" data-want="Pilot">Ask about a pilot</a></div>
+      <div class="card acc"><p class="caption-4 mono muted">3 · RUN IT</p><h3 class="heading-6">Programme licence</h3><p class="body-6 muted">Your platform for the whole migration: every job stream, every team, and seats for your integrators. Your admin adds people and sets their roles.</p><a href="#start" class="more body-6" data-want="Licence">Talk about a licence</a></div>
+    </div>
+    <div class="calc-cta" style="margin-top:16px">
+      <div><h3 class="heading-6" style="margin-bottom:6px">Already using CodeProva?</h3><p class="body-6 muted">Sign in at your company's own CodeProva address. We can take you there.</p></div>
+      <a href="signin.html" class="btn button-md">Sign in</a>
+    </div>
+  </section>
+
   <section id="faq" class="band">
     <div class="wrap sec reveal">
       <h2 class="heading-2" style="margin-bottom:48px">Questions teams ask first</h2>
@@ -379,17 +408,18 @@ main>section:not(.band){background:var(--bg)}
         <details><summary class="title-3">Is AI involved in the verdict?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">No. The comparison is deterministic. AI is optional, off by default, and only ever writes summaries.</p></details>
         <details><summary class="title-3">What if a program uses IMS, assembler or files you don't read?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">We still compare what comes out, so the difference is caught. The report names anything it could not read rather than guessing.</p></details>
         <details><summary class="title-3">Does it work when we move to a package like Guidewire or SAP?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">Yes, for the data and the money. We map the package's fields to the mainframe records and reconcile them.</p></details>
-        <details><summary class="title-3">What does the free first look include?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">CodeProva run on two or three of your programs, with a short report. Then, if useful, a fixed price pilot of two weeks.</p></details>
+        <details><summary class="title-3">How do we get access?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">Start with a guided demo, then a pilot on one job stream in your environment. Once licensed, your admin runs your own CodeProva at an address on your network and adds your people, each with a role.</p></details>
+        <details><summary class="title-3">Can our integrator use it too?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">Yes. Integrators get partner seats on your platform. They see only their own job streams and problems, with the failing records and the COBOL line, and never your internal pages.</p></details>
         <details><summary class="title-3">Who is behind CodeProva?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">CodeProva LLC, Michigan. Founder led, with mainframe specialists brought in for each engagement.</p></details>
       </div>
     </div>
   </section>
 
   <section id="start" class="wrap sec reveal" style="text-align:center">
-    <h2 class="heading-2 measure" style="margin:0 auto 16px">See it on your own code first.</h2>
-    <p class="body-3 muted measure" style="margin:0 auto 32px">We run CodeProva on two or three of your programs at no cost. If it is useful, the pilot fee is credited toward a later contract.</p>
-    <form id="contact-form" class="form" action="https://formsubmit.co/admin@codeprova.com" method="POST" novalidate aria-label="Request a free first look">
-      <input type="hidden" name="_subject" value="CodeProva free first look request"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://codeprova.com/?sent=1#start">
+    <h2 class="heading-2 measure" style="margin:0 auto 16px">Request access.</h2>
+    <p class="body-3 muted measure" style="margin:0 auto 32px">Tell us what you are modernizing. We will set up a guided demo first, then a pilot on your own code if it fits.</p>
+    <form id="contact-form" class="form" action="https://formsubmit.co/admin@codeprova.com" method="POST" novalidate aria-label="Request access to CodeProva">
+      <input type="hidden" name="_subject" value="CodeProva access request"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://codeprova.com/?sent=1#start">
       <div class="two">
         <div class="field"><label for="c-name" class="body-5 muted">Name</label><input id="c-name" name="name" class="input" required type="text" autocomplete="name" aria-describedby="e-name"><p id="e-name" class="caption-4 err"></p></div>
         <div class="field"><label for="c-email" class="body-5 muted">Work email</label><input id="c-email" name="email" class="input" required type="email" autocomplete="email" aria-describedby="e-email"><p id="e-email" class="caption-4 err"></p></div>
@@ -398,8 +428,12 @@ main>section:not(.band){background:var(--bg)}
         <div class="field"><label for="c-co" class="body-5 muted">Company</label><input id="c-co" name="company" class="input" type="text" autocomplete="organization"></div>
         <div class="field"><label for="c-size" class="body-5 muted">Estate size</label><select id="c-size" name="estate_size" class="input"><option>Not sure yet</option><option>Under 100 programs</option><option>100 to 1,000 programs</option><option>Over 1,000 programs</option></select></div>
       </div>
+      <div class="two">
+        <div class="field"><label for="c-want" class="body-5 muted">What would you like?</label><select id="c-want" name="wants" class="input"><option>Guided demo</option><option>Pilot</option><option>Licence</option><option>Partner seats for an integrator</option></select></div>
+        <div class="field"><label for="c-role" class="body-5 muted">Your role</label><select id="c-role" name="role" class="input"><option>Programme or delivery lead</option><option>Testing or QA</option><option>Risk, audit or compliance</option><option>Engineering</option><option>Integrator or partner</option><option>Other</option></select></div>
+      </div>
       <div class="field"><label for="c-msg" class="body-5 muted">What are you modernizing?</label><textarea id="c-msg" name="message" class="input" required rows="4" placeholder="Platform, business area, timeline" aria-describedby="e-msg"></textarea><p id="e-msg" class="caption-4 err"></p></div>
-      <button type="submit" class="btn button-md" style="justify-self:start">Get my free first look</button>
+      <button type="submit" class="btn button-md" style="justify-self:start">Request access</button>
       <p id="form-status" class="body-5" role="status" aria-live="polite"></p>
       <p class="caption-4 muted" style="letter-spacing:0">Your message comes straight to our inbox. We reply within one business day.</p>
     </form>
@@ -441,7 +475,7 @@ main>section:not(.band){background:var(--bg)}
         navLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['how', 'proof', 'security', 'faq'].forEach(function (id) { var el = document.getElementById(id); if (el) secObs.observe(el); });
+    ['platform', 'how', 'proof', 'security', 'faq'].forEach(function (id) { var el = document.getElementById(id); if (el) secObs.observe(el); });
   }
 
   /* scroll reveals, once */
@@ -491,7 +525,7 @@ main>section:not(.band){background:var(--bg)}
     var b = form.querySelector('button[type="submit"]');
     b.disabled = true; b.textContent = 'Sending…'; st.style.color = ''; st.textContent = 'Sending your request.';
     var done = false;
-    function finish() { done = true; clearTimeout(timer); clearTimeout(slow); b.disabled = false; b.textContent = 'Get my free first look'; }
+    function finish() { done = true; clearTimeout(timer); clearTimeout(slow); b.disabled = false; b.textContent = 'Request access'; }
     function fallback() {
       if (done) return; finish();
       /* plain form post: FormSubmit delivers it and returns to this page */
@@ -505,8 +539,8 @@ main>section:not(.band){background:var(--bg)}
       method: 'POST', signal: ctrl ? ctrl.signal : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        name: v('c-name'), email: v('c-email'), company: v('c-co'), estate_size: v('c-size'), message: v('c-msg'),
-        _subject: 'CodeProva free first look request' + (v('c-co') ? ': ' + v('c-co') : ''), _replyto: v('c-email'),
+        name: v('c-name'), email: v('c-email'), company: v('c-co'), estate_size: v('c-size'), wants: v('c-want'), role: v('c-role'), message: v('c-msg'),
+        _subject: 'CodeProva access request' + (v('c-co') ? ': ' + v('c-co') : ''), _replyto: v('c-email'),
         _template: 'table', _captcha: 'false'
       })
     }).then(function (r) { return r.text(); }).then(function (t) {
@@ -520,5 +554,8 @@ main>section:not(.band){background:var(--bg)}
 })();
 </script>
 <script type="module" src="js/mainframe3d.js"></script>
+<script>
+document.querySelectorAll('[data-want]').forEach(function (a) { a.addEventListener('click', function () { var s = document.getElementById('c-want'); if (s) s.value = a.getAttribute('data-want'); }); });
+</script>
 </body>
 </html>
