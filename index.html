@@ -161,6 +161,9 @@ main>section:not(.band){background:var(--bg)}
 }
 @media (prefers-reduced-motion:reduce){.ctl,.lab,#gl{transition:none}}
 /* platform preview additions */
+.tools-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}.tools-list p{margin:0 0 4px;color:var(--muted)}.tools-list .caption-4{margin-bottom:8px}
+.pf-together{margin-top:72px}
+
 .nav-cta{display:flex;align-items:center;gap:16px}.signin{color:var(--muted);text-decoration:none;transition:color 300ms var(--ease)}.signin:hover{color:var(--text)}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
 .btn-ghost{display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid var(--s4);color:var(--text);text-decoration:none;background:rgba(24,24,24,.5);transition:transform 300ms var(--ease),border-color 300ms var(--ease)}
@@ -274,6 +277,32 @@ main>section:not(.band){background:var(--bg)}
         </ul>
       </div>
       <figure class="pf-shot" style="margin:0"><img src="platform-mywork.jpg" width="1600" height="1000" loading="lazy" alt="My work for an approver: a rounding decision waiting for approval, past its target, and a job stream ready for sign-off"></figure>
+    </div>
+
+    <div class="split pf-who">
+      <figure class="pf-shot" style="margin:0"><img src="platform-tools.jpg" width="1600" height="1000" loading="lazy" alt="The Tools page: every CodeProva check grouped by stage, showing what the job stream already has and a Run button for each tool"></figure>
+      <div>
+        <p class="caption-4 mono muted" style="margin-bottom:12px">THE TOOLS INSIDE</p>
+        <h3 class="heading-4" style="margin-bottom:16px">Every check, one click, on your server.</h3>
+        <p class="body-3 muted" style="margin-bottom:24px">Each tool uses what the platform already holds for a job stream, so most need no files at all. Every result is saved, fingerprinted and added to the evidence pack.</p>
+        <div class="tools-list body-6">
+          <div><p class="caption-4 mono muted">ASSESS</p><p>Assessment report</p><p>What would be lost</p><p>Business rulebook</p><p>Field lineage</p></div>
+          <div><p class="caption-4 mono muted">VERIFY</p><p>Record-by-record comparison</p><p>Test data generator</p><p>Exact COBOL arithmetic</p><p>Defect challenge</p><p>Requirements check</p></div>
+          <div><p class="caption-4 mono muted">ASSURE</p><p>Rule register</p><p>Reproduce a result</p><p>Gates and sign-off</p><p>Sealed evidence packs</p></div>
+          <div><p class="caption-4 mono muted">PRESERVE</p><p>Capture legacy answers</p><p>Check against them later</p><p>Rule usage across runs</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pf-together">
+      <p class="caption-4 mono muted" style="margin-bottom:12px">BANK AND INTEGRATOR, ONE WORKSPACE</p>
+      <h3 class="heading-4 measure" style="margin-bottom:32px">Your integrator works in it too, on your terms.</h3>
+      <div class="grid g4">
+        <div class="card"><h3 class="heading-6" style="margin-bottom:8px">Share findings, not PDFs</h3><p class="body-6 muted">Send a result to the converter with a note. It lands in their queue, and every share is logged.</p></div>
+        <div class="card"><h3 class="heading-6" style="margin-bottom:8px">Pre-checks before delivery</h3><p class="body-6 muted">The converter can compare a build privately first. It never moves a gate, so fewer failed deliveries reach you.</p></div>
+        <div class="card"><h3 class="heading-6" style="margin-bottom:8px">You decide what they see</h3><p class="body-6 muted">Partners see only their own job streams and the tools you allow. Checks that grade their work stay with you.</p></div>
+        <div class="card"><h3 class="heading-6" style="margin-bottom:8px">Runs itself every night</h3><p class="body-6 muted">Choose tools to run after each comparison, like the rule register, and share them with the converter automatically.</p></div>
+      </div>
     </div>
   </section>
 
@@ -409,7 +438,7 @@ main>section:not(.band){background:var(--bg)}
         <details><summary class="title-3">What if a program uses IMS, assembler or files you don't read?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">We still compare what comes out, so the difference is caught. The report names anything it could not read rather than guessing.</p></details>
         <details><summary class="title-3">Does it work when we move to a package like Guidewire or SAP?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">Yes, for the data and the money. We map the package's fields to the mainframe records and reconcile them.</p></details>
         <details><summary class="title-3">How do we get access?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">Start with a guided demo, then a pilot on one job stream in your environment. Once licensed, your admin runs your own CodeProva at an address on your network and adds your people, each with a role.</p></details>
-        <details><summary class="title-3">Can our integrator use it too?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">Yes. Integrators get partner seats on your platform. They see only their own job streams and problems, with the failing records and the COBOL line, and never your internal pages.</p></details>
+        <details><summary class="title-3">Can our integrator use it too?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">Yes. Integrators get partner seats on your platform. They see only their own job streams and problems, with the failing records and the COBOL line, plus any results you choose to share. They can run private pre-checks before delivering. Your internal pages and the checks that grade their work stay with you.</p></details>
         <details><summary class="title-3">Who is behind CodeProva?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="body-6 muted">CodeProva LLC, Michigan. Founder led, with mainframe specialists brought in for each engagement.</p></details>
       </div>
     </div>
