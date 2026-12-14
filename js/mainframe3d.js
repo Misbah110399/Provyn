@@ -234,20 +234,7 @@ function start(cues, update) {
     });
   });
 }
-/* blueprint toggle: every mesh shows its edges instead of its surface */
-const blueprintBtn = document.getElementById('blueprint');
-const edgeSets = [];
-function addEdges(mesh) {
-  const l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 25),
-    new THREE.LineBasicMaterial({ color: '#cfe3ff', transparent: true, opacity: 0.75 }));
-  l.visible = false; mesh.add(l); edgeSets.push({ mesh, l });
-}
-let blueprint = false;
-if (blueprintBtn) blueprintBtn.addEventListener('click', () => {
-  blueprint = !blueprint;
-  blueprintBtn.setAttribute('aria-pressed', blueprint);
-  for (const { mesh, l } of edgeSets) { l.visible = blueprint; mesh.material.visible = !blueprint; }
-});
+function addEdges() {}  /* blueprint view removed */
 
 /* ---------- Concept 2: the exploded mainframe ---------- */
 const root = new THREE.Group(); scene.add(root);

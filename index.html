@@ -240,7 +240,6 @@ main>section:not(.band){background:var(--bg)}
   <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">2 · EVERY LAYER</p><h2 class="heading-4">CodeProva reads every layer.</h2><p class="body-3 muted">The record layouts, the programs and the output files. It needs no access to the mainframe itself, only the files it produces.</p></div></div></section>
   <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">3 · ONE LINE</p><h2 class="heading-4">Each difference, traced to one line of COBOL.</h2><p class="body-3 muted">448 small business accounts were charged no interest in the new system. The cause: <strong style="color:#fff;font-weight:600">line 437 of the interest program</strong>, where the mainframe falls back to a default rate.</p></div></div></section>
   <section class="st-beat"><div class="wrap" style="width:100%"><div class="st-card"><p class="caption-4 mono muted st-step">4 · REBUILT</p><h2 class="heading-4">Put it back together with proof.</h2><p class="body-3 muted">Fix or accept each cause, and a named owner signs off. Press Blueprint to see the cabinet as its outline. It is drawn live, not a video.</p></div></div></section>
-  <div class="st-ctrls" aria-label="3D controls"><button class="ctl" id="hold" type="button"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18"/><circle class="fg" cx="20" cy="20" r="18"/></svg>Hold to pull apart</button><button class="ctl" id="blueprint" type="button" aria-pressed="false">Blueprint</button></div>
   </div>
 
   <section class="band">
@@ -565,8 +564,12 @@ main>section:not(.band){background:var(--bg)}
       HTMLFormElement.prototype.submit.call(form);
     }
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); fallback(); }, 30000);
-    var slow = setTimeout(function () { if (!done) st.textContent = 'Still sending, this can take up to 20 seconds. Please keep this page open.'; }, 4000);
+    /* A slow reply usually means the request was delivered and the answer is late, so never send it twice. */
+    var timer = setTimeout(function () {
+      if (done) return; finish(); if (ctrl) ctrl.abort(); form.reset();
+      st.style.color = '#7FD1A0'; st.textContent = 'Your request is on its way. If you do not hear from us within one business day, email admin@codeprova.com.';
+    }, 45000);
+    var slow = setTimeout(function () { if (!done) st.textContent = 'Still sending, this can take up to a minute. Please keep this page open.'; }, 4000);
     fetch('https://formsubmit.co/ajax/admin@codeprova.com', {
       method: 'POST', signal: ctrl ? ctrl.signal : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
