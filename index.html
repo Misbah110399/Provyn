@@ -133,6 +133,7 @@ footer a:hover{color:var(--text)}
 #story{position:relative}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;transition:opacity .4s}
 #labels{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .4s}
+body:not(.ready) #labels{visibility:hidden}
 .st-off #gl,.st-off #labels,.st-off .st-ctrls{opacity:0;visibility:hidden}
 .st-beat{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:120px 0}
 .st-hero{min-height:100vh}
@@ -140,7 +141,7 @@ footer a:hover{color:var(--text)}
 .st-card{max-width:440px;padding:28px;border-radius:16px;background:rgba(10,10,10,.62);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .st-step{margin-bottom:14px}
 .st-card h2{margin-bottom:12px}
-.lab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:opacity .3s;will-change:transform}
+.lab{position:absolute;left:0;top:0;opacity:0;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:opacity .3s;will-change:transform}
 .lab i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15);flex:none;margin-left:-3.5px}
 .lab b{font:500 13px/1.2 'Geist Mono',monospace;padding:4px 8px;border-radius:6px;background:rgba(18,18,18,.78);border:1px solid #313131}
 .lab s{text-decoration:none;font:400 12px/1.2 'Geist Mono',monospace;color:#9B9B9B}
